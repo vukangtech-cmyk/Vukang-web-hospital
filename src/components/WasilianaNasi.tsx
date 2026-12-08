@@ -97,7 +97,7 @@ export default function WasilianaNasi() {
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-slate-800 mb-0.5">Mahali Tulipo</h4>
-                    <p className="text-slate-600 text-sm">Barabara ya Mlimani, Karibu na Mlimani City Mall, Dar es Salaam, Tanzania.</p>
+                    <p className="text-slate-600 text-sm">[Placeholder] Anwani rasmi inasubiri uthibitisho wa hospitali.</p>
                   </div>
                 </div>
 
@@ -109,9 +109,9 @@ export default function WasilianaNasi() {
                   <div>
                     <h4 className="text-sm font-bold text-slate-800 mb-0.5">Nambari za Simu</h4>
                     <p className="text-slate-600 text-sm font-semibold hover:text-teal-600 transition-colors">
-                      <a href="tel:+255222123456">+255 (0) 22 212 3456</a>
+                      <span>[Placeholder] Namba ya simu — inasubiri uthibitisho</span>
                     </p>
-                    <p className="text-slate-500 text-xs">Simu ya Dharura: +255 (0) 712 345 678 (24/7)</p>
+                    <p className="text-slate-500 text-xs">Simu ya dharura: [Placeholder] inasubiri uthibitisho</p>
                   </div>
                 </div>
 
@@ -123,9 +123,9 @@ export default function WasilianaNasi() {
                   <div>
                     <h4 className="text-sm font-bold text-slate-800 mb-0.5">Barua Pepe (Email)</h4>
                     <p className="text-slate-600 text-sm font-semibold hover:text-teal-600 transition-colors">
-                      <a href="mailto:info@afyaborahospitali.co.tz">info@afyaborahospitali.co.tz</a>
+                      <span>[Placeholder] Barua pepe — inasubiri uthibitisho</span>
                     </p>
-                    <p className="text-slate-500 text-xs">Msaada wa Miadi: miadi@afyaborahospitali.co.tz</p>
+                    <p className="text-slate-500 text-xs"></p>
                   </div>
                 </div>
 
@@ -212,7 +212,7 @@ export default function WasilianaNasi() {
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+255 712 345 678"
+                      placeholder="+255 7XX XXX XXX"
                       className="block w-full px-4 py-3 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all text-sm"
                     />
                   </div>
@@ -256,7 +256,7 @@ export default function WasilianaNasi() {
               <p className="text-slate-500 text-xs">Urahisi wa kutufikia ukiwa popote pale ndani ya Jiji la Dar es Salaam</p>
             </div>
             <div className="flex gap-2">
-              <span className="px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full">Kituo cha Usafiri wa Umma: Mlimani City (Mita 200)</span>
+              <span className="px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full">Maelekezo ya kufika: yatawekwa baada ya uthibitisho</span>
             </div>
           </div>
           
@@ -265,10 +265,10 @@ export default function WasilianaNasi() {
             {/* Visual background lines depicting map grids */}
             <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#0d9488_1px,transparent_1px)] [background-size:16px_16px]" />
             <div className="absolute top-1/4 left-1/3 w-32 h-20 bg-slate-200 rounded-lg border border-slate-300 flex items-center justify-center text-[10px] text-slate-400 font-bold rotate-6">
-              Barabara Kuu ya Bagamoyo
+              [Barabara kuu]
             </div>
             <div className="absolute top-2/3 right-1/4 w-44 h-16 bg-slate-200 rounded-lg border border-slate-300 flex items-center justify-center text-[10px] text-slate-400 font-bold -rotate-12">
-              Mlimani City Mall
+              [Alama ya eneo]
             </div>
             
             {/* Pulsing Target Dot signifying hospital */}
@@ -278,7 +278,7 @@ export default function WasilianaNasi() {
                 <MapPin className="w-8 h-8 fill-white" />
               </div>
               <div className="mt-3 bg-slate-900 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold tracking-wide shadow-md">
-                Hospitali ya Afya Bora
+                Vukang Hospital
               </div>
             </div>
           </div>

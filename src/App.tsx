@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import Navbar from './components/Navbar';
-import Nyumbani from './components/Nyumbani';
+import ImmersiveHome from './components/ImmersiveHome';
 import HudumaZetu from './components/HudumaZetu';
 import Madaktari from './components/Madaktari';
 import MaoniYaWagonjwa from './components/MaoniYaWagonjwa';
 import WasilianaNasi from './components/WasilianaNasi';
 import MiadiSystem from './components/MiadiSystem';
-import PortalMgonjwa from './components/PortalMgonjwa';
+const PortalMgonjwa = lazy(() => import('./components/PortalMgonjwa'));
 import { Heart, Phone, Mail, MapPin } from 'lucide-react';
 
 export default function App() {
@@ -39,7 +39,7 @@ export default function App() {
       {/* Main Tab Render Container with micro-transitions */}
       <main className="flex-grow">
         {activeTab === 'nyumbani' && (
-          <Nyumbani setActiveTab={setActiveTab} onBookDoctor={handleBookDoctor} />
+          <ImmersiveHome setActiveTab={setActiveTab} onBookDoctor={handleBookDoctor} />
         )}
         {activeTab === 'huduma' && (
           <HudumaZetu onBookService={handleBookService} />
@@ -60,7 +60,7 @@ export default function App() {
           />
         )}
         {activeTab === 'portal' && (
-          <PortalMgonjwa onGoToBooking={() => setActiveTab('miadi')} />
+          <Suspense fallback={<div className="p-16 text-center text-slate-500">Inapakia…</div>}><PortalMgonjwa onGoToBooking={() => setActiveTab('miadi')} /></Suspense>
         )}
       </main>
 
@@ -75,10 +75,10 @@ export default function App() {
                 <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-teal-500 text-white">
                   <Heart className="w-5 h-5 fill-white" />
                 </div>
-                <span className="text-white text-lg font-bold tracking-tight">Afya Bora Hospitali</span>
+                <span className="text-white text-lg font-bold tracking-tight">Vukang Hospital</span>
               </div>
               <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                Tunatoa huduma bora za afya kwa kutumia madaktari bingwa, vifaa vya kisasa, na teknolojia ya hali ya juu kuhakikisha wagonjwa wetu wanapata tiba salama na ya haraka.
+                Tovuti ya mfano yenye uzoefu wa 3D. Maudhui, huduma na mawasiliano rasmi yatathibitishwa na hospitali kabla ya matumizi ya umma.
               </p>
             </div>
 
@@ -143,15 +143,15 @@ export default function App() {
               <ul className="space-y-3.5 text-xs sm:text-sm">
                 <li className="flex gap-2.5 items-start">
                   <MapPin className="w-4 h-4 text-teal-400 flex-shrink-0 mt-0.5" />
-                  <span>Mlimani Road, Dar es Salaam, Tanzania (Mita 200 karibu na Mlimani City Mall)</span>
+                  <span>[Placeholder] Anwani rasmi inasubiri uthibitisho</span>
                 </li>
                 <li className="flex gap-2.5 items-center">
                   <Phone className="w-4 h-4 text-teal-400 flex-shrink-0" />
-                  <a href="tel:+255712345678" className="hover:text-teal-400 transition-colors">+255 712 345 678 / +255 22 212 3456</a>
+                  <span>[Placeholder] Namba ya simu</span>
                 </li>
                 <li className="flex gap-2.5 items-center">
                   <Mail className="w-4 h-4 text-teal-400 flex-shrink-0" />
-                  <a href="mailto:info@afyaborahospitali.co.tz" className="hover:text-teal-400 transition-colors">info@afyaborahospitali.co.tz</a>
+                  <span>[Placeholder] Barua pepe</span>
                 </li>
               </ul>
             </div>
@@ -160,7 +160,7 @@ export default function App() {
 
           {/* Bottom Copyright line */}
           <div className="border-t border-slate-800 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-semibold">
-            <span>© 2026 Hospitali ya Afya Bora. Haki zote zimehifadhiwa.</span>
+            <span>© 2026 Vukang Hospital (toleo la mfano). Haki zote zimehifadhiwa.</span>
             <div className="flex gap-4">
               <span className="hover:text-teal-400 cursor-pointer">Sera ya Faragha</span>
               <span>•</span>

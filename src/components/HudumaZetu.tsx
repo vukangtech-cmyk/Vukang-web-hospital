@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion, type Variants } from 'motion/react';
 import { SERVICES_DATA } from '../data';
 import { Stethoscope, Activity, HeartPulse, Baby, FlaskConical, Scissors, ArrowRight } from 'lucide-react';
 
@@ -19,7 +19,7 @@ interface HudumaZetuProps {
 
 export default function HudumaZetu({ onBookService }: HudumaZetuProps) {
   // Staggered animation configuration for list items
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -29,7 +29,7 @@ export default function HudumaZetu({ onBookService }: HudumaZetuProps) {
     }
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { y: 20, opacity: 0 },
     visible: { y: 0, opacity: 1, transition: { type: 'spring', stiffness: 100 } }
   };
@@ -61,7 +61,7 @@ export default function HudumaZetu({ onBookService }: HudumaZetuProps) {
             transition={{ delay: 0.2 }}
             className="mt-4 text-slate-600 text-lg leading-relaxed"
           >
-            Hospitali ya Afya Bora inajivunia kutoa huduma mbalimbali za afya chini ya uangalizi wa madaktari bingwa na teknolojia ya hali ya juu kabisa nchini.
+            Vukang Hospital (toleo la mfano) inaonyesha mfano wa huduma za afya chini ya uangalizi wa madaktari bingwa na teknolojia ya kisasa (maelezo ya mfano).
           </motion.p>
         </div>
 

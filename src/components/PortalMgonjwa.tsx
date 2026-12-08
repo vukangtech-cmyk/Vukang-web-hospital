@@ -119,7 +119,7 @@ export default function PortalMgonjwa({ onGoToBooking }: PortalMgonjwaProps) {
     );
 
     let loggedInName = 'Mgonjwa wa Demo';
-    let loggedInEmail = 'mgonjwa@afyabora.co.tz';
+    let loggedInEmail = 'mgonjwa@example.invalid';
 
     if (foundAppts.length > 0) {
       loggedInName = foundAppts[0].patientName;
@@ -141,7 +141,7 @@ export default function PortalMgonjwa({ onGoToBooking }: PortalMgonjwaProps) {
           email: loggedInEmail,
           bloodGroup: 'O+',
           allergies: 'Hakuna',
-          emergencyContact: '+255 712 345 678',
+          emergencyContact: '',
           weight: '70',
           height: '172'
         };
@@ -154,7 +154,7 @@ export default function PortalMgonjwa({ onGoToBooking }: PortalMgonjwaProps) {
         email: loggedInEmail,
         bloodGroup: 'O+',
         allergies: 'Hakuna',
-        emergencyContact: '+255 712 345 678',
+        emergencyContact: '',
         weight: '70',
         height: '172'
       };
@@ -182,10 +182,10 @@ export default function PortalMgonjwa({ onGoToBooking }: PortalMgonjwaProps) {
     const demoProf: PatientProfile = {
       name: 'Josephat K. Massawe',
       phone: '0712345678',
-      email: 'josephat.massawe@demo.com',
+      email: 'demo@example.invalid',
       bloodGroup: 'A+',
       allergies: 'Penicillin, Karanga',
-      emergencyContact: 'Amina Massawe (+255 715 999 888)',
+      emergencyContact: 'Mtu wa mfano',
       weight: '69',
       height: '175'
     };
@@ -350,7 +350,7 @@ export default function PortalMgonjwa({ onGoToBooking }: PortalMgonjwaProps) {
               <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100/50 flex gap-2.5 items-start text-xs text-slate-500">
                 <AlertCircle className="w-4 h-4 text-teal-500 flex-shrink-0 mt-0.5" />
                 <span>
-                  Portal hii ni salama kabisa na inahifadhi maelezo yako ya matibabu nchini kwa usalama wa 100%. Data inasawazishwa kwa kutumia namba yako ya siri.
+                  Toleo la majaribio: kuingia kwa namba ya simu pekee SI uthibitisho salama, na data huhifadhiwa kwenye kivinjari chako tu (localStorage), si kwenye seva. Usiweke taarifa halisi za matibabu hapa.
                 </span>
               </div>
 
@@ -891,7 +891,7 @@ export default function PortalMgonjwa({ onGoToBooking }: PortalMgonjwaProps) {
                           </div>
 
                           <div className="border-b border-slate-800 pb-4 mb-6">
-                            <span className="text-[10px] font-bold tracking-wider text-teal-400 uppercase">Hospitali ya Afya Bora</span>
+                            <span className="text-[10px] font-bold tracking-wider text-teal-400 uppercase">Vukang Hospital</span>
                             <h4 className="text-xl font-bold tracking-tight">{currentPatient?.name}</h4>
                           </div>
 

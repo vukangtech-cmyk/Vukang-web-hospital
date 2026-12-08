@@ -129,7 +129,7 @@ export default function HealthTipsBanner() {
 
   const handleShare = (tip: HealthTip, e: React.MouseEvent) => {
     e.stopPropagation();
-    const textToCopy = `🏥 *Ushauri wa Afya Bora* - ${tip.title}\n\n"${tip.description}"\n\nSoma ushauri zaidi kwenye Portal yetu ya Afya Bora!`;
+    const textToCopy = `🏥 *Ushauri wa Afya* - ${tip.title}\n\n"${tip.description}"\n\nSoma ushauri zaidi kwenye Portal yetu ya Afya Bora!`;
     navigator.clipboard.writeText(textToCopy).then(() => {
       setShowShareNotification(true);
       setTimeout(() => setShowShareNotification(false), 2500);
@@ -306,7 +306,7 @@ export default function HealthTipsBanner() {
                     <h3 className="text-lg font-black text-slate-800 leading-snug tracking-tight">
                       {selectedTip.title}
                     </h3>
-                    <p className="text-xs text-slate-400 font-medium">Kitengo cha Afya ya Jamii - Hospitali ya Afya Bora</p>
+                    <p className="text-xs text-slate-400 font-medium">Kitengo cha Afya ya Jamii - Vukang Hospital</p>
                   </div>
                 </div>
 

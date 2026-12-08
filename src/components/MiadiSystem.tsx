@@ -31,6 +31,7 @@ export default function MiadiSystem({ preselectedDoctorId, onClearPreselected }:
   
   // Confirmation State
   const [confirmedBooking, setConfirmedBooking] = useState<Appointment | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
 
   // Today's date for limiting selection (no past bookings allowed)
   const todayDateStr = new Date().toISOString().split('T')[0];
@@ -69,7 +70,24 @@ export default function MiadiSystem({ preselectedDoctorId, onClearPreselected }:
   // Handle Form Submission
   const handleBookingSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!doctorId || !patientName || !patientPhone || !patientEmail || !date || !time) return;
+    if (!doctorId || !patientName || !patientPhone || !patientEmail || !date || !time) {
+      setFormError('Tafadhali jaza sehemu zote zinazohitajika.');
+      return;
+    }
+    if (patientName.trim().length < 3) {
+      setFormError('Jina linapaswa kuwa na angalau herufi 3.');
+      return;
+    }
+    // Tanzanian mobile/landline-ish: optional +255 or 0, then 9 digits (spaces/dashes allowed)
+    if (!/^(\+?255|0)[1-9]\d{8}$/.test(patientPhone.replace(/[\s-]/g, ''))) {
+      setFormError('Namba ya simu si sahihi. Mfano: 0712 345 678 au +255 712 345 678.');
+      return;
+    }
+    if (date < todayDateStr) {
+      setFormError('Tarehe ya miadi haiwezi kuwa ya zamani.');
+      return;
+    }
+    setFormError(null);
 
     const selectedDoc = DOCTORS_DATA.find((d) => d.id === doctorId);
     if (!selectedDoc) return;
@@ -284,7 +302,13 @@ export default function MiadiSystem({ preselectedDoctorId, onClearPreselected }:
                     exit={{ opacity: 0, y: -10 }}
                     className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-100 shadow-xs"
                   >
-                    <form onSubmit={handleBookingSubmit} className="space-y-6">
+                    <form onSubmit={handleBookingSubmit} className="space-y-6" noValidate>
+                      <div role="note" className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
+                        <strong>Toleo la majaribio:</strong> miadi huhifadhiwa kwenye kivinjari chako tu na <strong>haitumwi kwa hospitali</strong>. Usiandike taarifa nyeti za matibabu kwenye sehemu ya ujumbe.
+                      </div>
+                      {formError && (
+                        <div role="alert" className="rounded-xl border border-red-300 bg-red-50 px-4 py-2.5 text-sm font-medium text-red-800">{formError}</div>
+                      )}
                       
                       {/* Section Title 1 */}
                       <div className="border-b border-slate-100 pb-3 mb-4 flex items-center gap-2">

@@ -19,7 +19,7 @@ export default function Navbar({ activeTab, setActiveTab }: NavbarProps) {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 bg-white border-b border-slate-100 shadow-xs">
+    <nav className="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-100 shadow-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20">
           {/* Logo */}
@@ -29,12 +29,12 @@ export default function Navbar({ activeTab, setActiveTab }: NavbarProps) {
               className="flex items-center gap-2.5 cursor-pointer text-left focus:outline-none"
               id="nav-logo"
             >
-              <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-teal-500 text-white shadow-sm shadow-teal-100">
+              <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-surgical text-white shadow-sm">
                 <Heart className="w-6 h-6 fill-white" />
               </div>
               <div>
-                <span className="block text-lg font-bold text-slate-800 tracking-tight font-sans leading-none">Afya Bora</span>
-                <span className="block text-xs text-teal-600 font-medium tracking-wider uppercase mt-0.5">HOSPITALI</span>
+                <span className="block text-lg font-bold text-slate-800 tracking-tight font-sans leading-none">Vukang</span>
+                <span className="block text-xs text-teal-600 font-medium tracking-wider uppercase mt-0.5">HOSPITAL</span>
               </div>
             </button>
           </div>

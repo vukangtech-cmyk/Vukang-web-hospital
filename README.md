@@ -1,20 +1,23 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Vukang Hospital — Immersive 3D website (prototype)
 
-# Run and deploy your AI Studio app
+React 19 + TypeScript + Vite + Tailwind 4 + Framer Motion (`motion`) + GSAP ScrollTrigger + React Three Fiber / drei.
 
-This contains everything you need to run your app locally.
+```
+npm install
+npm run dev      # http://localhost:3000
+npm run lint     # tsc --noEmit
+npm run build
+```
 
-View your app in AI Studio: https://ai.studio/apps/cff9f5e5-94c7-413b-b1e9-8ada0c7ac857
+## What's new (immersive layer)
+- `src/components/ImmersiveHome.tsx` — new home: Hero (3D campus) → Environment → Tech (scroll-linked 3D) → Anatomy/specialties → Services bento → Doctors → Contact.
+- `src/components/immersive/*` — scenes (`*Scene.tsx`), static SVG fallbacks (`Fallbacks.tsx`), lazy `SceneFrame`.
+- `src/hooks/useCapabilities.ts` — WebGL / reduced-motion / low-power detection. 3D mounts only when in view and the device allows it; otherwise a static SVG is shown. QA overrides: `?3d=on` / `?3d=off`.
+- `src/siteConfig.ts` — **single source for hospital contact data. All values are `null` (unverified) and render as visible `[Placeholder]` badges.**
+- Existing tabs (services, doctors, reviews, contact, booking, patient portal) are preserved.
 
-## Run Locally
+## Content rules (do not break)
+Nothing about a real hospital (name, address, phone, hours, doctors, equipment, certifications, statistics) may be published until the hospital supplies and approves it. 3D scenes are **illustrative procedural models**, not real buildings/equipment; the UI says so. Doctors in `src/data.ts` are **sample entries**, not real people.
 
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Before any public launch (NOT production-ready)
+See [SECURITY_NOTES.md](./SECURITY_NOTES.md). In short: no backend, no real authentication, `localStorage` only.
